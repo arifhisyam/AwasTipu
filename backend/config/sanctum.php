@@ -50,7 +50,8 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Login tokens expire after 7 days (minutes).
+    'expiration' => (int) env('SANCTUM_EXPIRATION', 60 * 24 * 7) ?: null,
 
     /*
     |--------------------------------------------------------------------------

@@ -288,11 +288,11 @@ Tujuan: kerangka backend & frontend bisa dijalankan.
 ### Fase 2 — Database & Model
 Tujuan: struktur data siap dipakai.
 
-- [ ] Buat Enum: `RiskLevel`, `ReportStatus`, `EntityType`, `Modus`.
-- [ ] Buat migration semua tabel di bagian 5, termasuk indeks unik `reported_entities(type, value_normalized)`.
-- [ ] Buat model + relasi Eloquent.
-- [ ] Buat seeder: 1 akun admin, 1 akun pengguna, dan contoh laporan terverifikasi (rekening `12345678`, modus hadiah).
-- [ ] Tes relasi model dasar.
+- [x] Buat Enum: `RiskLevel`, `ReportStatus`, `EntityType`, `Modus`.
+- [x] Buat migration semua tabel di bagian 5, termasuk indeks unik `reported_entities(type, value_normalized)`.
+- [x] Buat model + relasi Eloquent.
+- [x] Buat seeder: 1 akun admin, 1 akun pengguna, dan contoh laporan terverifikasi (rekening `12345678`, modus hadiah).
+- [x] Tes relasi model dasar.
 
 **Selesai jika:** `php artisan migrate:fresh --seed` berhasil dan `php artisan test` lulus.
 
@@ -301,11 +301,11 @@ Tujuan: struktur data siap dipakai.
 ### Fase 3 — Ekstraksi & Normalisasi Entitas
 Tujuan: sistem bisa mengambil nomor HP, rekening, dan link dari teks pesan.
 
-- [ ] Buat `EntityExtractor` di `app/Services/`.
-- [ ] Normalisasi nomor HP (`08…`, `+62…`, `62…` → `62…`).
-- [ ] Normalisasi rekening (hanya digit) dan link (host lowercase, tanpa trailing slash, simpan domain).
-- [ ] Bedakan nomor HP vs rekening dengan aturan yang jelas dan terdokumentasi di kode.
-- [ ] Tes unit dengan banyak contoh pesan asli bergaya WhatsApp.
+- [x] Buat `EntityExtractor` di `app/Services/`.
+- [x] Normalisasi nomor HP (`08…`, `+62…`, `62…` → `62…`).
+- [x] Normalisasi rekening (hanya digit) dan link (host lowercase, tanpa trailing slash, simpan domain).
+- [x] Bedakan nomor HP vs rekening dengan aturan yang jelas dan terdokumentasi di kode.
+- [x] Tes unit dengan banyak contoh pesan asli bergaya WhatsApp.
 
 **Selesai jika:** semua tes ekstraksi & normalisasi lulus.
 
@@ -314,11 +314,11 @@ Tujuan: sistem bisa mengambil nomor HP, rekening, dan link dari teks pesan.
 ### Fase 4 — Pengecekan via Database Terverifikasi
 Tujuan: endpoint cek berjalan **tanpa AI**.
 
-- [ ] Buat `CheckService` + `RiskScorer`.
-- [ ] Endpoint `POST /api/checks` dan `GET /api/checks/{id}` (publik, rate-limited).
-- [ ] Cocokkan hanya dengan laporan berstatus `approved`.
-- [ ] Simpan hasil ke `checks` dan `check_entities`, dengan `source = database`.
-- [ ] Tes: laporan `pending`/`rejected` tidak memengaruhi hasil; entitas terverifikasi → risiko tinggi.
+- [x] Buat `CheckService` + `RiskScorer`.
+- [x] Endpoint `POST /api/checks` dan `GET /api/checks/{id}` (publik, rate-limited).
+- [x] Cocokkan hanya dengan laporan berstatus `approved`.
+- [x] Simpan hasil ke `checks` dan `check_entities`, dengan `source = database`.
+- [x] Tes: laporan `pending`/`rejected` tidak memengaruhi hasil; entitas terverifikasi → risiko tinggi.
 
 **Selesai jika:** mengirim pesan berisi rekening `12345678` menghasilkan risiko tinggi beserta alasannya.
 
@@ -327,12 +327,12 @@ Tujuan: endpoint cek berjalan **tanpa AI**.
 ### Fase 5 — Analisis AI
 Tujuan: AI membaca pola pesan yang belum pernah dilaporkan.
 
-- [ ] Buat `AiAnalyzer` (konfigurasi lewat `AI_API_KEY`, `AI_MODEL`).
-- [ ] Prompt AI sesuai bagian 4: output JSON, bahasa sederhana, isi pesan dibungkus delimiter (anti prompt injection).
-- [ ] Samarkan OTP/PIN dalam pesan sebelum dikirim ke AI.
-- [ ] Validasi output AI; fallback ke hasil database jika error/timeout.
-- [ ] Gabungkan hasil: database selalu didahulukan; isi `source` = `database` / `ai` / `both`.
-- [ ] Tes dengan AI di-mock (sukses, JSON rusak, timeout).
+- [x] Buat `AiAnalyzer` (konfigurasi lewat `AI_API_KEY`, `AI_MODEL`).
+- [x] Prompt AI sesuai bagian 4: output JSON, bahasa sederhana, isi pesan dibungkus delimiter (anti prompt injection).
+- [x] Samarkan OTP/PIN dalam pesan sebelum dikirim ke AI.
+- [x] Validasi output AI; fallback ke hasil database jika error/timeout.
+- [x] Gabungkan hasil: database selalu didahulukan; isi `source` = `database` / `ai` / `both`.
+- [x] Tes dengan AI di-mock (sukses, JSON rusak, timeout).
 
 **Selesai jika:** pesan baru yang mencurigakan diberi risiko + penjelasan AI, dan aplikasi tetap jalan saat AI dimatikan.
 
@@ -341,11 +341,11 @@ Tujuan: AI membaca pola pesan yang belum pernah dilaporkan.
 ### Fase 6 — Frontend: Cek & Hasil
 Tujuan: pengguna bisa mengecek pesan dari HP.
 
-- [ ] `src/lib/api.js` sebagai satu-satunya pemanggil backend.
-- [ ] Halaman `/` — kotak "Tempel pesan di sini" + tombol **Cek Sekarang**.
-- [ ] Halaman `/hasil/:id` — kartu risiko (warna + label + ikon), alasan, saran, sumber penilaian.
-- [ ] State loading, error, dan kosong.
-- [ ] Mobile-first dan aksesibel sesuai bagian 7 & 8.
+- [x] `src/lib/api.js` sebagai satu-satunya pemanggil backend.
+- [x] Halaman `/` — kotak "Tempel pesan di sini" + tombol **Cek Sekarang**.
+- [x] Halaman `/hasil/:id` — kartu risiko (warna + label + ikon), alasan, saran, sumber penilaian.
+- [x] State loading, error, dan kosong.
+- [x] Mobile-first dan aksesibel sesuai bagian 7 & 8.
 
 **Selesai jika:** alur tempel → cek → lihat hasil berjalan lancar di tampilan HP (DevTools mode mobile).
 
@@ -354,12 +354,12 @@ Tujuan: pengguna bisa mengecek pesan dari HP.
 ### Fase 7 — Autentikasi & Lapor Penipuan
 Tujuan: pengguna bisa melapor dengan bukti.
 
-- [ ] Register, login, logout (Sanctum) + halaman frontend.
-- [ ] Endpoint `POST /api/reports` dengan unggah bukti (validasi tipe & ukuran, storage privat).
-- [ ] Endpoint `GET /api/me/reports`.
-- [ ] Halaman `/lapor` dan tombol **Laporkan** dari halaman hasil (isi otomatis entitas yang ditemukan).
-- [ ] Laporan baru selalu berstatus `pending`.
-- [ ] Tes validasi unggahan dan otorisasi.
+- [x] Register, login, logout (Sanctum) + halaman frontend.
+- [x] Endpoint `POST /api/reports` dengan unggah bukti (validasi tipe & ukuran, storage privat).
+- [x] Endpoint `GET /api/me/reports`.
+- [x] Halaman `/lapor` dan tombol **Laporkan** dari halaman hasil (isi otomatis entitas yang ditemukan).
+- [x] Laporan baru selalu berstatus `pending`.
+- [x] Tes validasi unggahan dan otorisasi.
 
 **Selesai jika:** pengguna login bisa mengirim laporan + gambar dan melihatnya berstatus "Menunggu verifikasi".
 
@@ -368,11 +368,11 @@ Tujuan: pengguna bisa melapor dengan bukti.
 ### Fase 8 — Dashboard Admin
 Tujuan: admin memverifikasi laporan.
 
-- [ ] Middleware/Policy role admin untuk `/api/admin/*`.
-- [ ] Endpoint daftar laporan, approve, reject (dengan alasan), dan statistik.
-- [ ] Saat approve: tambah `verified_report_count`; saat reject: tidak berubah.
-- [ ] Halaman `/admin` — antrean laporan, detail + bukti, tombol Setujui/Tolak, statistik sederhana.
-- [ ] Tes: pengguna biasa tidak bisa akses admin; approve langsung memengaruhi hasil cek.
+- [x] Middleware/Policy role admin untuk `/api/admin/*`.
+- [x] Endpoint daftar laporan, approve, reject (dengan alasan), dan statistik.
+- [x] Saat approve: tambah `verified_report_count`; saat reject: tidak berubah.
+- [x] Halaman `/admin` — antrean laporan, detail + bukti, tombol Setujui/Tolak, statistik sederhana.
+- [x] Tes: pengguna biasa tidak bisa akses admin; approve langsung memengaruhi hasil cek.
 
 **Selesai jika:** laporan yang di-approve admin langsung membuat cek berikutnya berisiko tinggi.
 
@@ -381,12 +381,12 @@ Tujuan: admin memverifikasi laporan.
 ### Fase 9 — Panduan Darurat & Penyempurnaan
 Tujuan: aplikasi siap didemokan.
 
-- [ ] Halaman `/darurat` — langkah jika sudah transfer (hubungi bank, minta blokir, simpan bukti, lapor ke kanal resmi).
-- [ ] Link ke panduan darurat dari halaman hasil berisiko tinggi.
-- [ ] Rapikan tampilan, navigasi, halaman 404, dan pesan error yang ramah.
-- [ ] Periksa ulang keamanan (bagian 9) dan rate limiting.
-- [ ] Semua tes lulus, `npm run build` dan `npm run lint` bersih.
-- [ ] Buat `README.md` berisi cara instalasi dan menjalankan proyek.
+- [x] Halaman `/darurat` — langkah jika sudah transfer (hubungi bank, minta blokir, simpan bukti, lapor ke kanal resmi).
+- [x] Link ke panduan darurat dari halaman hasil berisiko tinggi.
+- [x] Rapikan tampilan, navigasi, halaman 404, dan pesan error yang ramah.
+- [x] Periksa ulang keamanan (bagian 9) dan rate limiting.
+- [x] Semua tes lulus, `npm run build` dan `npm run lint` bersih.
+- [x] Buat `README.md` berisi cara instalasi dan menjalankan proyek.
 
 **Selesai jika:** seluruh alur (cek → hasil → lapor → verifikasi admin → cek ulang) bisa didemokan dari awal sampai akhir.
 

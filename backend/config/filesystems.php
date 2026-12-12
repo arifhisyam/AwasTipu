@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Private: report evidence is only reachable through authorized API endpoints.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

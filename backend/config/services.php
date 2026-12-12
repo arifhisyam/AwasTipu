@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    // AI analysis (CLAUDE.md §4). The key lives ONLY in the backend .env.
+    'ai' => [
+        'key' => env('AI_API_KEY'),
+        'model' => env('AI_MODEL') ?: 'claude-opus-5-5',
+        'effort' => env('AI_EFFORT', 'low'),
+        'timeout' => (float) env('AI_TIMEOUT', 15),
+        'max_retries' => (int) env('AI_MAX_RETRIES', 1),
+    ],
+
 ];
